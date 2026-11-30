@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>Neco & Neca • 1 Ano de Nós no Universo ✨</title>
+  <meta name="description" content="Um ano do nosso amor escrito nas estrelas. Feliz 1 ano de namoro, minha Neca!">
+  
+  <!-- Fontes Românticas & Modernas do Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Dancing+Script:wght@600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,400&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✨</text></svg>">
+</head>
+<body class="universe-body">
+  <!-- Canvases de Fundo Cósmico e Confete -->
+  <canvas id="starfield"></canvas>
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- Barra de Notificação de Sussurro Cósmico Flutuante -->
+  <div id="whisperToast" class="whisper-toast hidden">
+    <div class="whisper-content">
+      <span class="whisper-star">✨</span>
+      <p id="whisperText"></p>
+    </div>
+  </div>
+
+  <!-- TELA 1: Boas-Vindas Mágica (Entrada no Universo) -->
+  <section id="welcomeScreen" class="welcome-screen">
+    <div class="welcome-container">
+      <div class="stellar-ring"></div>
+      <div class="constellation-glow"></div>
+      
+      <span class="cosmic-tag">30 DE NOVEMBRO • 1 ANO DE AMOR</span>
+      <h1 class="welcome-title">Nosso Universo</h1>
+      <div class="couple-names">Neco <span class="heart-pulse">♥</span> Neca</div>
+      
+      <p class="welcome-subtitle">
+        Há exatamente 365 dias, duas órbitas se encontraram no infinito para escrever a história mais linda de todas.
+      </p>
+
+      <button id="startJourneyBtn" class="cosmic-btn">
+        <span class="btn-glow"></span>
+        <span class="btn-text">✨ Embarcar nessa viagem</span>
+      </button>
+
+      <div class="scroll-hint">
+        <span>Toque no botão para iniciar nossa jornada</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTEÚDO PRINCIPAL (Aparece após o clique) -->
+  <main id="mainExperience" class="main-experience hidden-experience">
+    
+    <!-- Navbar Flutuante Glassmorphism -->
+    <header class="floating-nav">
+      <div class="nav-logo">
+        <span class="logo-text">N & N</span>
+        <span class="logo-sub">1 Ano Juntos</span>
+      </div>
+      <div class="nav-actions">
+        <button id="quickMusicToggle" class="nav-icon-btn" title="Ir para a Música">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 18V5l12-2v13"></path>
+            <circle cx="6" cy="18" r="3"></circle>
+            <circle cx="18" cy="16" r="3"></circle>
+          </svg>
+          <span class="btn-label">Nossa Música</span>
+        </button>
+        <button id="quickLetterToggle" class="nav-icon-btn" title="Abrir a Carta">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+            <polyline points="22,6 12,13 2,6"></polyline>
+          </svg>
+          <span class="btn-label">Carta Final</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- SEÇÃO 1: CONTADOR EM TEMPO REAL -->
+    <section class="section-container counter-section" id="counterSection">
+      <div class="section-badge">CRONOLOGIA DO AMOR</div>
+      <h2 class="section-title">O universo ficou mais bonito há:</h2>
+      <p class="section-subtitle">Cada segundo ao seu lado é um presente que eu celebro todos os dias.</p>
+
+      <div class="timer-grid">
+        <div class="timer-card">
+          <div class="timer-glow"></div>
+          <span class="timer-num" id="yearsCount">01</span>
+          <span class="timer-label">Ano</span>
+        </div>
+        <div class="timer-card">
+          <div class="timer-glow"></div>
+          <span class="timer-num" id="daysCount">00</span>
+          <span class="timer-label">Dias</span>
+        </div>
+        <div class="timer-card">
+          <div class="timer-glow"></div>
+          <span class="timer-num" id="hoursCount">00</span>
+          <span class="timer-label">Horas</span>
+        </div>
+        <div class="timer-card">
+          <div class="timer-glow"></div>
+          <span class="timer-num" id="minutesCount">00</span>
+          <span class="timer-label">Minutos</span>
+        </div>
+        <div class="timer-card highlight-card">
+          <div class="timer-glow"></div>
+          <span class="timer-num" id="secondsCount">00</span>
+          <span class="timer-label">Segundos</span>
+        </div>
+      </div>
+
+      <div class="counter-footer">
+        <span class="pin-icon">📍</span>
+        <span class="counter-origin">Oficialmente desde <strong>30 de Novembro de 2025 às 14h25</strong></span>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 2: TRILHA SONORA DO CASAL (SPOTIFY & YOUTUBE) -->
+    <section class="section-container music-section" id="musicSection">
+      <div class="section-badge">NOSSA TRILHA SONORA</div>
+      <h2 class="section-title">Bring Me The Horizon — Follow You</h2>
+      <p class="section-subtitle">A canção que embala os nossos melhores sentimentos.</p>
+
+      <div class="music-card-wrapper">
+        <div class="vinyl-box">
+          <div class="vinyl-disc" id="vinylDisc">
+            <div class="vinyl-center">
+              <span>N&N</span>
+            </div>
+          </div>
+          <div class="equalizer-bars">
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+
+        <div class="music-player-details">
+          <div class="music-header">
+            <div class="music-icon-note">🎵</div>
+            <div>
+              <h3 class="song-name">Follow You</h3>
+              <p class="song-artist">Bring Me The Horizon</p>
+            </div>
+          </div>
+
+          <blockquote class="lyrics-quote">
+            "So you can drag me through Hell<br>
+            If it meant I could hold your hand..."
+          </blockquote>
+
+          <!-- Seletor de Player: Spotify / YouTube -->
+          <div class="player-tabs">
+            <button class="player-tab-btn active" id="tabSpotifyBtn" type="button">
+              <span class="tab-icon">🟢</span> Spotify Player
+            </button>
+            <button class="player-tab-btn" id="tabYoutubeBtn" type="button">
+              <span class="tab-icon">🔴</span> Vídeo no YouTube
+            </button>
+          </div>
+
+          <!-- Container do Player Spotify -->
+          <div class="player-content-panel active" id="spotifyPanel">
+            <div class="spotify-embed-container">
+              <iframe 
+                style="border-radius:14px;" 
+                src="https://open.spotify.com/embed/track/6lFUdRItQEsEuD7dSINL47?utm_source=generator&theme=0" 
+                width="100%" 
+                height="152" 
+                frameBorder="0" 
+                allowfullscreen="" 
+                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" 
+                loading="lazy">
+              </iframe>
+            </div>
+          </div>
+
+          <!-- Container do Player YouTube (Corrigido sem o Erro 153) -->
+          <div class="player-content-panel" id="youtubePanel">
+            <div class="youtube-player-container">
+              <iframe 
+                id="youtubeFrame"
+                src="https://www.youtube-nocookie.com/embed/KkrYA26LmNY" 
+                title="Bring Me The Horizon - Follow You" 
+                frameborder="0" 
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                allowfullscreen>
+              </iframe>
+            </div>
+            <div class="external-link-row">
+              <a href="https://www.youtube.com/watch?v=KkrYA26LmNY" target="_blank" rel="noopener noreferrer" class="external-music-link">
+                Assistir diretamente no App do YouTube ↗
+              </a>
+            </div>
+          </div>
+          
+          <div class="music-tip">
+            <span>💡 Dica: Dê o play acima para acompanhar o site ouvindo a nossa música! 🎶</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 3: CÉU DE CONSTELAÇÕES INTERATIVO (SUSSURROS DO UNIVERSO) -->
+    <section class="section-container constellations-section" id="constellationsSection">
+      <div class="section-badge">INTERAÇÃO CÓSMICA</div>
+      <h2 class="section-title">Constelação dos Nossos Sentimentos</h2>
+      <p class="section-subtitle">Toque nas estrelas brilhantes da constelação abaixo para descobrir pequenos segredos que sinto por você:</p>
+
+      <div class="constellation-canvas-box" id="constellationInteractiveBox">
+        <div class="stars-constellation-map" id="starsMap">
+          <!-- Estrelas clicáveis inseridas dinamicamente via JavaScript -->
+        </div>
+        <div class="constellation-guide">
+          <span>✨ Toque ou passe o dedo sobre qualquer estrela brilhante ✨</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 4: LINHA DO TEMPO (6 CAPÍTULOS DE AMOR) -->
+    <section class="section-container timeline-section" id="timelineSection">
+      <div class="section-badge">365 DIAS DE HISTÓRIA</div>
+      <h2 class="section-title">A Nossa Trajetória</h2>
+      <p class="section-subtitle">Os 6 momentos mais especiais que marcaram o nosso primeiro ano lado a lado.</p>
+
+      <div class="timeline-container" id="timelineContainer">
+        
+        <!-- Capítulo 1 -->
+        <div class="timeline-item">
+          <div class="timeline-node"></div>
+          <div class="timeline-card">
+            <span class="timeline-badge">Capítulo I</span>
+            <span class="timeline-date">O Início de Tudo</span>
+            <div class="timeline-media" data-title="Capítulo I: Como Tudo Começou" data-img="images/foto1.jpeg" title="Toque para ampliar a foto ✨">
+              <img 
+                src="images/foto1.jpeg" 
+                alt="Como Tudo Começou" 
+                loading="lazy"
+                onerror="if(this.src.endsWith('.jpeg')){this.src='images/foto1.jpg'}else if(this.src.endsWith('.jpg')){this.src='images/foto1.png'}"
+              >
+            </div>
+            <h3 class="timeline-heading">Como Tudo Começou</h3>
+            <p class="timeline-desc">Aquele instante em que nossas vidas se cruzaram e tudo começou a fazer sentido. Duas órbitas que se encontraram no infinito e nunca mais quiseram se separar.</p>
+          </div>
+        </div>
+
+        <!-- Capítulo 2 -->
+        <div class="timeline-item">
+          <div class="timeline-node"></div>
+          <div class="timeline-card">
+            <span class="timeline-badge">Capítulo II</span>
+            <span class="timeline-date">30 de Novembro de 2025 • 14h25</span>
+            <div class="timeline-media" data-title="Capítulo II: O Dia do Nosso 'Sim'" data-img="images/foto2.jpeg" title="Toque para ampliar a foto ✨">
+              <img 
+                src="images/foto2.jpeg" 
+                alt="O Dia do Nosso 'Sim'" 
+                loading="lazy"
+                onerror="if(this.src.endsWith('.jpeg')){this.src='images/foto2.jpg'}else if(this.src.endsWith('.jpg')){this.src='images/foto2.png'}"
+              >
+            </div>
+            <h3 class="timeline-heading">O Dia do Nosso 'Sim'</h3>
+            <p class="timeline-desc">O momento exato em que oficializamos o que nossos corações já sabiam há muito tempo. Começava ali a contagem da melhor história da nossa vida.</p>
+          </div>
+        </div>
+
+        <!-- Capítulo 3 -->
+        <div class="timeline-item">
+          <div class="timeline-node"></div>
+          <div class="timeline-card">
+            <span class="timeline-badge">Capítulo III</span>
+            <span class="timeline-date">Momentos Inesquecíveis</span>
+            <div class="timeline-media" data-title="Capítulo III: Nossas Primeiras Aventuras" data-img="images/foto3.jpeg" title="Toque para ampliar a foto ✨">
+              <img 
+                src="images/foto3.jpeg" 
+                alt="Nossas Primeiras Aventuras" 
+                loading="lazy"
+                onerror="if(this.src.endsWith('.jpeg')){this.src='images/foto3.jpg'}else if(this.src.endsWith('.jpg')){this.src='images/foto3.png'}"
+              >
+            </div>
+            <h3 class="timeline-heading">Nossas Primeiras Aventuras</h3>
+            <p class="timeline-desc">Passeios, risadas sem fim, olhares cúmplices e a sensação gostosa de descobrir o mundo ao seu lado. Cada lugar fica mágico quando você está junto.</p>
+          </div>
+        </div>
+
+        <!-- Capítulo 4 -->
+        <div class="timeline-item">
+          <div class="timeline-node"></div>
+          <div class="timeline-card">
+            <span class="timeline-badge">Capítulo IV</span>
+            <span class="timeline-date">A Beleza do Cotidiano</span>
+            <div class="timeline-media" data-title="Capítulo IV: A Rotina & Pequenos Gestos" data-img="images/foto4.jpeg" title="Toque para ampliar a foto ✨">
+              <img 
+                src="images/foto4.jpeg" 
+                alt="A Rotina & Pequenos Gestos" 
+                loading="lazy"
+                onerror="if(this.src.endsWith('.jpeg')){this.src='images/foto4.jpg'}else if(this.src.endsWith('.jpg')){this.src='images/foto4.png'}"
+              >
+            </div>
+            <h3 class="timeline-heading">A Rotina &amp; Pequenos Gestos</h3>
+            <p class="timeline-desc">O café compartilhado, as conversas bobas na madrugada, o carinho sem motivo e a paz de saber que temos um ao outro no final de cada dia cansativo.</p>
+          </div>
+        </div>
+
+        <!-- Capítulo 5 -->
+        <div class="timeline-item">
+          <div class="timeline-node"></div>
+          <div class="timeline-card">
+            <span class="timeline-badge">Capítulo V</span>
+            <span class="timeline-date">Cumplicidade &amp; Parceria</span>
+            <div class="timeline-media" data-title="Capítulo V: Nossas Superações & Amor Forte" data-img="images/foto5.jpeg" title="Toque para ampliar a foto ✨">
+              <img 
+                src="images/foto5.jpeg" 
+                alt="Nossas Superações & Amor Forte" 
+                loading="lazy"
+                onerror="if(this.src.endsWith('.jpeg')){this.src='images/foto5.jpg'}else if(this.src.endsWith('.jpg')){this.src='images/foto5.png'}"
+              >
+            </div>
+            <h3 class="timeline-heading">Nossas Superações &amp; Amor Forte</h3>
+            <p class="timeline-desc">Nos dias de calmaria e nas tempestades, aprendemos a ser abrigo. Nosso amor não é feito só de momentos perfeitos, mas da certeza inabalável de que somos um time.</p>
+          </div>
+        </div>
+
+        <!-- Capítulo 6 -->
+        <div class="timeline-item">
+          <div class="timeline-node"></div>
+          <div class="timeline-card">
+            <span class="timeline-badge">Capítulo VI</span>
+            <span class="timeline-date">30 de Novembro de 2026</span>
+            <div class="timeline-media" data-title="Capítulo VI: 365 Dias de Nós (1 Ano Juntos!)" data-img="images/foto6.jpeg" title="Toque para ampliar a foto ✨">
+              <img 
+                src="images/foto6.jpeg" 
+                alt="365 Dias de Nós" 
+                loading="lazy"
+                onerror="if(this.src.endsWith('.jpeg')){this.src='images/foto6.jpg'}else if(this.src.endsWith('.jpg')){this.src='images/foto6.png'}"
+              >
+            </div>
+            <h3 class="timeline-heading">365 Dias de Nós (1 Ano Juntos!)</h3>
+            <p class="timeline-desc">Um ano inteiro de amor, crescimento e felicidade. 365 dias que passaram voando porque quando a gente ama de verdade, o tempo ganha outra dimensão. E é só o começo!</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SEÇÃO 5: O GRANDE CLÍMAX - ENVELOPE ROMÂNTICO & CARTA FINAL -->
+    <section class="section-container letter-section" id="letterSection">
+      <div class="section-badge">O GRANDE MOMENTO</div>
+      <h2 class="section-title">Uma Carta Para Minha Neca</h2>
+      <p class="section-subtitle">Toque no lacre de cera para romper o selo e revelar o que preparei com todo meu coração:</p>
+
+      <div class="envelope-experience-wrapper">
+        
+        <!-- ESTADO 1: ENVELOPE FECHADO (VELUDO AZUL NOITE COM OURO E LACRE DE CERA) -->
+        <div class="sealed-envelope-card" id="sealedEnvelope">
+          <div class="envelope-filigree top-left">✦</div>
+          <div class="envelope-filigree top-right">✦</div>
+          <div class="envelope-filigree bottom-left">✦</div>
+          <div class="envelope-filigree bottom-right">✦</div>
+          
+          <div class="envelope-stitching"></div>
+          
+          <div class="envelope-cover-content">
+            <span class="envelope-badge">✦ CARTA CONFIDENCIAL DE AMOR ✦</span>
+            <h3 class="envelope-recipient">Para Minha Neca</h3>
+            <p class="envelope-date-tag">30 de Novembro • 1 Ano de Nós</p>
+          </div>
+
+          <!-- Lacre de Cera 3D Realista com Fita de Cetim -->
+          <div class="wax-seal-wrapper" id="waxSealWrapper">
+            <div class="seal-ribbons">
+              <span class="ribbon-tail left"></span>
+              <span class="ribbon-tail right"></span>
+            </div>
+            
+            <button class="wax-seal-btn" id="waxSeal" type="button" title="Toque para romper o lacre e abrir a carta!">
+              <div class="wax-texture-ring">
+                <span class="wax-initials">N &amp; N</span>
+                <span class="wax-heart-icon">♥</span>
+              </div>
+              <div class="wax-glow-pulse"></div>
+            </button>
+          </div>
+
+          <div class="envelope-touch-hint">
+            <span class="finger-pointer">👇</span>
+            <span>Toque no lacre de cera <strong>N &amp; N</strong> para abrir sua carta</span>
+          </div>
+        </div>
+
+        <!-- ESTADO 2: CARTA REVELADA (PERGAMINHO LUXUOSO) -->
+        <article class="revealed-letter-card hidden-letter" id="revealedLetter">
+          <div class="letter-parchment-border">
+            <div class="parchment-corner tl">⚜</div>
+            <div class="parchment-corner tr">⚜</div>
+            <div class="parchment-corner bl">⚜</div>
+            <div class="parchment-corner br">⚜</div>
+
+            <div class="letter-header-decor">
+              <span class="letter-top-date">✦ 30 DE NOVEMBRO DE 2026 • 1 ANO DE NAMORO ✦</span>
+              <div class="letter-divider-line">
+                <span>✦</span>
+                <hr>
+                <span>♥</span>
+                <hr>
+                <span>✦</span>
+              </div>
+            </div>
+
+            <h3 class="letter-main-salutation">Minha Neca,</h3>
+
+            <div class="letter-prose">
+              <p class="lead-paragraph">
+                <span class="dropcap">3</span><strong>65 dias de nós.</strong>
+              </p>
+              
+              <p>
+                Eu pensei por muito tempo o que fazer, como fazer e como te mostrar, e nada mais eu do que fazer um site pra você! 
+                <span class="laugh-tag">AOFOKSAKOKAOGKO 💫</span>
+              </p>
+              
+              <p>
+                Eu te amo muito meu amor, você vale a pena e sempre vai valer, estar contigo foi a melhor decisão que eu tomei na minha vidinha.
+              </p>
+              
+              <p class="letter-highlight-quote">
+                Que venham mais 365 dias ou mais infinitos dias ao seu lado! &lt;3
+              </p>
+            </div>
+
+            <div class="letter-footer-signature">
+              <p class="signature-intro">Com todo o meu amor para todo o sempre,</p>
+              <p class="signature-handwritten">Do seu Neco. ❤️</p>
+            </div>
+
+            <div class="letter-action-row">
+              <button class="reclose-envelope-btn" id="recloseEnvelopeBtn" type="button">
+                <span>✉️ Guardar no envelope</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Botão de Celebração e Chuva de Amor Infinito -->
+        <div class="celebration-box hidden" id="celebrationBox">
+          <button id="loveForeverBtn" class="love-celebration-btn" type="button">
+            <span class="heart-icon">💖</span>
+            <span>Eu te amo infinito, Neca!</span>
+            <span class="heart-icon">💖</span>
+          </button>
+          <p class="love-counter-note" id="loveCounterNote">Toque no botão para enviar uma explosão de amor para as estrelas ✨</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- RODAPÉ CÓSMICO -->
+    <footer class="cosmic-footer">
+      <div class="footer-stars">✦ ✦ ✦</div>
+      <p class="footer-names">Neco &amp; Neca</p>
+      <p class="footer-dates">30.11.2025 — Para o Infinito e Além ♾️</p>
+      <p class="footer-love">Desenvolvido com todo amor do universo para a pessoa mais especial da minha vida.</p>
+    </footer>
+
+  </main>
+
+  <!-- MODAL LIGHTBOX DE FOTOS (AMPLIAR AO TOQUE NO CELULAR) -->
+  <div class="photo-lightbox-modal" id="photoLightbox" role="dialog" aria-modal="true" aria-hidden="true">
+    <button class="lightbox-close-btn" id="lightboxCloseBtn" type="button" aria-label="Fechar visualização">✕</button>
+    <div class="lightbox-img-wrapper">
+      <img src="" alt="" class="lightbox-img" id="lightboxImg">
+      <p class="lightbox-caption" id="lightboxCaption"></p>
+    </div>
+  </div>
+
+  <!-- Scripts do Projeto -->
+  <script src="js/config.js"></script>
+  <script src="js/stars.js"></script>
+  <script src="js/counter.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
